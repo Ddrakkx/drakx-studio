@@ -22,5 +22,3 @@ export function cleanName(raw) {
   if (s.split('«').length !== s.split('»').length) s = s.replace(/[«»]/g, '').trim();
   return s;
 }
-const NICHES = ['auto', 'beauty', 'clinic', 'food', 'shop', 'fitness'];
-export const cleanNiche = n => { const k = String(n || '').toLowerCase(); return NICHES.includes(k) ? k : 'auto'; };

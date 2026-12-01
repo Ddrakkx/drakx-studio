@@ -1,36 +1,173 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><title>Zentra</title><meta name="theme-color" content="#1f5eff">
-<meta property="og:title" content="Zentra: сайти й Telegram-боти"><meta property="og:description" content="Приклад сайту для вашого бізнесу і мої роботи."><meta property="og:image" content="https://zentra.com.ua/media/og.jpg">
+<meta name="robots" content="noindex"><title>Zentra</title><meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Zentra: сайти й Telegram-боти"><meta property="og:description" content="Приклад сайту для вашого бізнесу."><meta property="og:image" content="https://zentra.com.ua/media/og.jpg">
 <link rel="icon" href="../zentra/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../zentra/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="name.js"><link rel="modulepreload" href="works.js">
 <style>
 @font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../zentra/fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301,U+0404,U+0406-0407,U+0410-044F,U+0454,U+0456-0457,U+0490-0491,U+2116}
 @font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../zentra/fonts/inter-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B7,U+00BB,U+00D7,U+02BC,U+2011,U+2013-2014,U+2019,U+201C-201E,U+2026,U+2212}
-/* Спершу телефон у руці. Один герой на весь сайт, текст короткий, колір на весь екран. */
-:root{--bg:#1f5eff;--fg:#fff;--pad:max(20px,env(safe-area-inset-left,0px));--e:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip}body{margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.35 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;overflow-x:clip;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-h1,h2,p{margin:0;font-weight:700}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
-#gl{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:2;pointer-events:none;display:block}
+:root{--pad:max(20px,env(safe-area-inset-left,0px));--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg,#fff)}body{margin:0;color:var(--fg,#000);font:500 17px/1.35 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;overflow-x:clip;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+h1,h2,h3,p{margin:0;font-weight:700}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+#gl,#ph{position:fixed;z-index:2;pointer-events:none;display:block}#gl{inset:0;width:100%;height:100vh;height:100lvh;opacity:0}.live #gl{opacity:1}.live #ph{display:none}
 header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) var(--pad) 0;font-size:15px}header b{font-weight:700;font-size:21px;letter-spacing:-.05em}header span{opacity:.8}
-section{position:relative;min-height:100vh;min-height:100svh}.s0{height:150vh;height:150svh}.wk{height:190vh;height:190svh}
-.tx{position:sticky;top:0;z-index:1;height:100vh;height:100svh;padding:calc(74px + env(safe-area-inset-top,0px)) var(--pad) 0;pointer-events:none}.tx a{pointer-events:auto}
-h1{font-size:clamp(44px,var(--fs,14.5vw),150px);line-height:.92;letter-spacing:-.06em;overflow-wrap:anywhere}.sub{font-weight:500;font-size:clamp(17px,4.6vw,24px);letter-spacing:-.025em;line-height:1.22;padding-bottom:12px;opacity:.92}
-.ex{display:inline-block;font-size:13px;font-weight:500;letter-spacing:0;padding:4px 11px;border-radius:20px;background:color-mix(in srgb,currentColor 16%,transparent);margin-top:14px}
-h2{font-size:clamp(50px,15.5vw,170px);line-height:.9;letter-spacing:-.06em}.kind{font-weight:500;font-size:clamp(16px,4.4vw,24px);padding-bottom:8px;opacity:.9}.link{display:inline-flex;align-items:center;margin-top:14px;min-height:46px;padding:0 20px;border-radius:23px;background:color-mix(in srgb,currentColor 14%,transparent);font-weight:600;font-size:16px;position:relative;z-index:3}
-.wk .tx{z-index:auto}.wk h2,.wk .kind{position:relative;z-index:1}
-.end{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) calc(126px + env(safe-area-inset-bottom,0px));z-index:3;pointer-events:none}.end>*{pointer-events:auto}.end h2{font-size:clamp(46px,13vw,140px)}.end p{font-weight:500;font-size:clamp(17px,4.6vw,24px);padding-top:16px;max-width:24em}.end small{font-size:14px;opacity:.75;padding-top:18px;font-weight:500}
+section{position:relative}.sc{height:165vh;height:165svh}.tx{position:sticky;top:0;z-index:1;height:100vh;height:100svh;padding:calc(74px + env(safe-area-inset-top,0px)) var(--pad) 0;pointer-events:none}
+h1{font-size:clamp(44px,var(--fs,14.5vw),150px);line-height:.92;letter-spacing:-.06em;overflow-wrap:anywhere}.sub{font-weight:500;font-size:clamp(17px,4.6vw,24px);letter-spacing:-.025em;line-height:1.22;padding-bottom:12px;opacity:.92;max-width:20em}
+.ex{display:inline-block;font-size:13px;font-weight:500;letter-spacing:0;padding:4px 11px;border-radius:20px;background:rgba(128,128,128,.22);margin-top:14px}
+h2{font-size:clamp(50px,15vw,150px);line-height:.92;letter-spacing:-.06em}.tx .sub+h2{margin-top:-2px}.tx p.more{font-weight:500;font-size:clamp(16px,4.3vw,22px);letter-spacing:-.02em;line-height:1.25;padding-top:12px;max-width:22em}
+.works{z-index:3;padding:14vh var(--pad) 10vh}.works h2{font-size:clamp(44px,12.5vw,120px)}.works>p{font-weight:500;font-size:clamp(17px,4.6vw,22px);padding:14px 0 28px;max-width:24em}.cards{display:grid;gap:16px;grid-template-columns:1fr 1fr}.card{border-radius:28px;overflow:hidden;background:#0b0b0b;color:#fff;display:flex;flex-direction:column}.card img{display:block;width:100%;height:auto;aspect-ratio:640/760;object-fit:cover;object-position:top}.card div{padding:16px 16px 20px}.card h3{font-size:clamp(20px,5.4vw,32px);letter-spacing:-.04em;line-height:1.05}.card p{font-weight:500;font-size:14px;opacity:.82;padding-top:6px;line-height:1.25}
+.end{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) calc(116px + env(safe-area-inset-bottom,0px));z-index:3;pointer-events:none}.end h2{font-size:clamp(46px,13vw,140px)}.end p{font-weight:500;font-size:clamp(17px,4.6vw,24px);padding-top:16px;max-width:24em}.end small{font-size:14px;opacity:.75;padding-top:16px;font-weight:500}
 .dock{position:fixed;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:60px;border-radius:30px;background:#0b0b0b;color:#fff;display:flex;align-items:center;justify-content:center;gap:11px;font-weight:600;font-size:18px;box-shadow:0 14px 40px rgba(0,0,0,.28);transition:transform .3s var(--e)}.dock:active{transform:scale(.97)}.dock svg{width:21px}
-.fb{display:none}.no3d #gl{display:none}.no3d .fb{display:block;width:min(66vw,300px);margin:26px auto 0;border-radius:34px;box-shadow:0 0 0 8px #0b0b0b,0 30px 70px rgba(0,0,0,.35)}.no3d .wk{height:auto}.no3d .s0{height:auto}.no3d .tx{position:relative;height:auto;padding-bottom:40px}.no3d .wk .fb{aspect-ratio:9/17;object-fit:cover;object-position:top}
-@media(min-aspect-ratio:1/1){.tx{padding:0 0 0 max(6vw,env(safe-area-inset-left,0px));width:52vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}header{padding-inline:6vw}h1{font-size:clamp(60px,var(--fsd,8.4vw),190px)}h2{font-size:clamp(70px,9vw,200px)}.dock{left:6vw;right:auto;padding:0 34px;bottom:34px}.end{padding:0 6vw 140px;max-width:60vw}}
+.no3d #gl{display:none}.no3d #ph{display:block;position:absolute}.no3d .sc:not(.s0){display:none}.no3d .s0{height:118vh}
+@media(min-aspect-ratio:1/1){.tx{padding:0 0 0 max(6vw,env(safe-area-inset-left,0px));width:54vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}header{padding-inline:6vw}h1{font-size:clamp(60px,var(--fsd,8.4vw),190px)}h2{font-size:clamp(70px,8.4vw,170px)}.dock{left:6vw;right:auto;padding:0 34px;bottom:34px}.works{padding-inline:6vw}.cards{max-width:900px}.end{padding:0 6vw 140px;max-width:62vw}}
+@media(max-width:340px){.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<canvas id="gl" aria-hidden="true"></canvas>
+</style><script>(()=>{
+/* Імʼя бренду з посилання: чисте, коротке, лише текст. Не вийшло — порожній рядок, і сторінка показує версію під нішу. */
+function cleanName(raw) {
+  if (typeof raw !== 'string') return '';
+  let s = raw.slice(0, 300).normalize('NFC');
+  try { if (/%[0-9a-f]{2}/i.test(s)) s = decodeURIComponent(s); } catch (e) { s = s.replace(/%[0-9a-f]{2}|%/gi, ' '); }
+  s = s.replace(/<[^>]*>?/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+  s = s.replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}]/gu, ' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{20E3}]/gu, ' ');
+  // посилання, пошта, ніки, телефони
+  s = s.replace(/(?:https?:\/\/|www\.)\S+/gi, ' ').replace(/\S+@\S+|(^|\s)@\S+/g, ' ').replace(/\S+\.(?:com|ua|net|org|info|biz|shop|site|online|me|io|ru|cc|top|xyz)\b\S*/gi, ' ').replace(/\+?\d[\d\s()\-]{6,}\d/g, ' ');
+  // «Назва | місто | послуги», «Назва — послуги», «Назва, місто»
+  const letters = t => (t.match(/\p{L}/gu) || []).length;
+  s = s.split(/[|•·\\;\n\r\t]|\s[-–—:/]\s|,\s/).map(t => t.trim()).find(t => letters(t) >= 2) || '';
+  // ФОП із прізвищем — це людина, а не бренд: не показуємо
+  if (/^\s*(?:фоп|фоп\.|флп|чп|сфг|fop)(?=\s|$)/iu.test(s)) { const q = s.match(/[«"“„](.+?)[»"”“]/u); s = q ? q[1] : ''; }
+  s = s.replace(/^(?:(?:тов|пп|тзов|ооо|ип|прат|пат|кп|llc|ltd)\.?\s+)+/iu, '');
+  const q = s.match(/^[«"“„']+(.+?)[»"”“']+$/u); if (q) s = q[1];
+  s = s.replace(/[<>{}[\]`^~$*_=+#%|\\]/g, ' ').replace(/([!?.,'"«»-])\1+/g, '$1').replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}«"]+|[^\p{L}\p{N}»"!?)]+$/gu, '');
+  if (letters(s) < 2 || /^(?:undefined|null|none|nan|test|name|назва|без назви|n\/a)$/iu.test(s)) return '';
+  // КАПС довший за 4 літери -> Звичайний; короткі абревіатури лишаємо
+  if (s === s.toUpperCase() && letters(s) > 4) s = s.toLowerCase().replace(/(^|[\s«"(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  if (s.length > 30) { const cut = s.slice(0, 31), k = cut.lastIndexOf(' '); s = (k > 8 ? cut.slice(0, k) : s.slice(0, 29) + '…').replace(/\s+(?:та|і|й|в|у|на|для|з|the|and|of)$/iu, ''); }
+  if (s.split('«').length !== s.split('»').length) s = s.replace(/[«»]/g, '').trim();
+  return s;
+}
+
+/* Точні ніші. Жодних вигаданих фактів про бізнес: ні цін, ні годин, ні адрес, лише звичайні для ніші послуги. */
+const PAL = (bg, fg, ui, ink, acc, on) => ({ bg, fg, ui, ink, acc, on });
+const D = '#101216', W = '#ffffff';
+const T = {
+  sto: { who: 'вашого СТО', def: 'Ваше СТО', ph: 'tire', t: 'Запис на ремонт', ch: ['Діагностика', 'Ходова', 'ТО'], sv: ['Діагностика', 'Ремонт ходової', 'Заміна мастила', 'Гальма'], ...PAL('#1f5eff', W, '#0f1216', W, '#ffd21f', '#14110a') },
+  tire: { who: 'вашого шиномонтажу', def: 'Шиномонтаж', ph: 'tire', t: 'Запис на шини', ch: ['Заміна', 'Баланс', 'Ремонт'], sv: ['Заміна шин', 'Балансування', 'Ремонт проколу', 'Зберігання шин'], ...PAL('#ff7a1a', '#1a0a00', '#121315', W, '#ff8a2b', '#1a0a00') },
+  wash: { who: 'вашої автомийки', def: 'Автомийка', ph: '', t: 'Запис на мийку', ch: ['Мийка', 'Салон', 'Кузов'], sv: ['Мийка кузова', 'Прибирання салону', 'Хімчистка', 'Полірування'], ...PAL('#14b3d6', '#00212a', '#07202a', W, '#37d3f2', '#00212a') },
+  electric: { who: 'вашого автосервісу', def: 'Автоелектрик', ph: 'battery', t: 'Запис на діагностику', ch: ['Діагностика', 'Проводка', 'Стартер'], sv: ['Компʼютерна діагностика', 'Ремонт проводки', 'Стартер і генератор', 'Акумулятор'], ...PAL('#ffd21f', '#14110a', D, W, '#ffd21f', '#14110a') },
+  parts: { who: 'вашого магазину запчастин', def: 'Автозапчастини', ph: 'parts', order: 1, t: 'Каталог запчастин', ch: ['Двигун', 'Гальма', 'Ходова'], sv: ['Двигун', 'Гальмівна система', 'Ходова', 'Мастила й рідини'], ...PAL('#e23a2e', W, '#131416', W, '#ff5546', W) },
+  barber: { who: 'вашого барбершопу', def: 'Барбершоп', ph: 'barber', t: 'Запис до барбера', ch: ['Стрижка', 'Борода', 'Гоління'], sv: ['Чоловіча стрижка', 'Борода', 'Стрижка й борода', 'Гоління бритвою'], ...PAL('#c8772e', '#180c02', '#14110f', '#fff4e6', '#f0b054', '#1c1002') },
+  nails: { who: 'вашої студії', def: 'Студія манікюру', ph: 'nails', t: 'Запис на манікюр', ch: ['Манікюр', 'Педикюр', 'Дизайн'], sv: ['Манікюр', 'Покриття гель-лаком', 'Педикюр', 'Дизайн'], ...PAL('#f2a7b8', '#33081a', '#fff6f7', '#33081a', '#b3194f', W) },
+  brows: { who: 'вашої студії', def: 'Студія брів', ph: '', t: 'Запис до майстра', ch: ['Брови', 'Вії', 'Корекція'], sv: ['Корекція брів', 'Ламінування', 'Фарбування', 'Нарощення вій'], ...PAL('#d9b48f', '#2a1606', '#fffaf4', '#2a1606', '#8a4b1c', W) },
+  salon: { who: 'вашого салону', def: 'Ваш салон', ph: '', t: 'Запис до майстра', ch: ['Послуги', 'Майстри', 'Запис'], sv: ['Стрижка', 'Фарбування', 'Укладка', 'Догляд'], ...PAL('#c9b2f0', '#1f0f38', '#fbf8ff', '#1f0f38', '#5b2fb0', W) },
+  cosmo: { who: 'вашого кабінету', def: 'Косметологія', ph: '', t: 'Запис на процедуру', ch: ['Догляд', 'Чистка', 'Пілінг'], sv: ['Консультація', 'Чистка обличчя', 'Пілінг', 'Доглядова процедура'], ...PAL('#e8c7b4', '#3a1a0c', '#fffaf7', '#3a1a0c', '#b0603a', W) },
+  massage: { who: 'вашого кабінету', def: 'Масаж', ph: 'yogas', t: 'Запис на масаж', ch: ['Спина', 'Все тіло', 'Шия'], sv: ['Масаж спини', 'Масаж усього тіла', 'Шийно-комірцева зона', 'Лімфодренаж'], ...PAL('#a9b98f', '#17220a', '#fbfcf7', '#17220a', '#4d6a24', W) },
+  dental: { who: 'вашої стоматології', def: 'Стоматологія', ph: 'dental', t: 'Запис до стоматолога', ch: ['Огляд', 'Гігієна', 'Лікування'], sv: ['Консультація', 'Професійна гігієна', 'Лікування карієсу', 'Імплантація'], ...PAL('#7fd4e8', '#04303c', '#f5fcff', '#07303c', '#0a7f9c', W) },
+  vet: { who: 'вашої ветклініки', def: 'Ветклініка', ph: 'vet', t: 'Запис до ветеринара', ch: ['Огляд', 'Щеплення', 'Аналізи'], sv: ['Огляд', 'Вакцинація', 'Аналізи', 'Хірургія'], ...PAL('#f0a35e', '#2a1202', '#fffaf4', '#2a1202', '#c0521a', W) },
+  clinic: { who: 'вашої клініки', def: 'Ваша клініка', ph: '', t: 'Запис до лікаря', ch: ['Лікарі', 'Послуги', 'Запис'], sv: ['Консультація лікаря', 'Аналізи', 'УЗД', 'Обстеження'], ...PAL('#12806a', '#f1fff9', '#f4fbf8', '#06261f', '#12806a', W) },
+  coffee: { who: 'вашої кавʼярні', def: 'Кавʼярня', ph: 'coffee', order: 1, t: 'Меню', ch: ['Кава', 'Випічка', 'Десерти'], sv: ['Капучино', 'Лате', 'Фільтр-кава', 'Круасан'], ...PAL('#e8672c', '#fff6ea', '#1f120c', '#fff1e2', '#ffb05c', '#26120a') },
+  bakery: { who: 'вашої кондитерської', def: 'Кондитерська', ph: 'bakery', order: 1, t: 'Торти й десерти', ch: ['Торти', 'Десерти', 'Набори'], sv: ['Торт на замовлення', 'Еклери', 'Макарони', 'Набір десертів'], ...PAL('#f4b8a0', '#3a1206', '#fff8f4', '#3a1206', '#c2452a', W) },
+  food: { who: 'вашого закладу', def: 'Ваш заклад', ph: 'resto', t: 'Бронь столика', ch: ['Меню', 'Бронь', 'Доставка'], sv: ['Меню', 'Бронь столика', 'Доставка', 'Банкет'], ...PAL('#c8402b', '#fff3e8', '#1a0f0c', '#fff1e6', '#ff9a5c', '#2a0d04') },
+  flowers: { who: 'вашого магазину квітів', def: 'Магазин квітів', ph: 'flowers', order: 1, t: 'Букети', ch: ['Букети', 'Коробки', 'Доставка'], sv: ['Букет дня', 'Троянди', 'Квіти в коробці', 'Свій букет'], ...PAL('#b9d94c', '#16240a', '#fbfdf4', '#16240a', '#2f6b1f', W) },
+  shop: { who: 'вашого магазину', def: 'Ваш магазин', ph: '', order: 1, t: 'Каталог', ch: ['Новинки', 'Каталог', 'Акції'], sv: ['Новинки', 'Популярне', 'Акції', 'Доставка'], ...PAL('#ffd23f', '#1a1400', '#fffdf4', '#1a1400', '#1a1400', '#ffd23f') },
+  fitness: { who: 'вашого залу', def: 'Ваш зал', ph: 'fitness', t: 'Розклад', ch: ['Група', 'Зал', 'Тренер'], sv: ['Групові тренування', 'Тренажерний зал', 'Персональне тренування', 'Пробне заняття'], ...PAL('#ff4d17', '#150500', '#101113', W, '#ff4d17', '#150500') },
+  yoga: { who: 'вашої студії', def: 'Студія йоги', ph: 'yoga', t: 'Розклад занять', ch: ['Йога', 'Розтяжка', 'Медитація'], sv: ['Хатха-йога', 'Розтяжка', 'Йога для початківців', 'Пробне заняття'], ...PAL('#b9a07a', '#22160a', '#fdfaf4', '#22160a', '#6a4a1c', W) },
+  any: { who: 'вашого бізнесу', def: 'Ваш бізнес', ph: '', t: 'Запис онлайн', ch: ['Послуги', 'Запис', 'Контакти'], sv: ['Консультація', 'Послуги', 'Запис', 'Питання'], ...PAL('#5a3df0', W, '#0f0f14', W, '#8f7bff', '#0f0f14') },
+};
+/* слова, за якими впізнаємо нішу; порядок важливий: точніше раніше */
+const RX = [
+  ['tire', /шиномонтаж|шини|шинн|tyre|tire/], ['wash', /автомий|мийка|car ?wash|детейл|detail/], ['electric', /електрик|електр(?:о)?сервіс|автоелектр|electric/], ['parts', /запчаст|автодетал|auto ?parts|автотовар/], ['sto', /(?:^|[^\p{L}])сто(?:[^\p{L}]|$)|автосерв|автомайст|car ?service|авторемонт|auto ?service/u],
+  ['barber', /барбер|barber|чоловіч\S* стриж|цирульн/], ['nails', /манік|педик|нігт|nail|маникюр/], ['brows', /бров|вії|вій|brow|lash|ламінув/], ['cosmo', /косметолог|cosmet|естетичн\S* медиц|апаратн/], ['massage', /масаж|massage|spa(?:[^\p{L}]|$)|спа(?:[^\p{L}]|$)/u], ['salon', /салон крас|перукар|beauty|hair|б.юті/],
+  ['dental', /стомат|дент|dent|зуб|ортодонт/], ['vet', /ветерин|ветклін|вет\.? ?(?:центр|кабінет)|(?:^|[^\p{L}])vet(?:[^\p{L}]|$)|зооклін/u], ['clinic', /клінік|медичн|медцентр|лікар|clinic|medic|лаборатор/],
+  ['bakery', /кондитер|пекарн|торт|десерт|bakery|cake|випічк/], ['coffee', /кав.?ярн|кава|coffee|кофе/], ['food', /ресторан|кафе|піц|суші|бар(?:[^\p{L}]|$)|паб|їдальн|бургер|restaurant|cafe|food|шаурм|гриль/u],
+  ['flowers', /квіт|флор|букет|flower|цвет/], ['yoga', /йог|yoga|пілатес|pilates|розтяж|стретч/], ['fitness', /фітнес|fitness|спортзал|тренаж|crossfit|кросфіт|gym|(?:^|[^\p{L}])зал(?:[^\p{L}]|$)|бокс|танц/u], ['shop', /магазин|shop|store|бутік|одяг|взутт/],
+];
+/* загальні назви ніш із парсера: показуємо нейтральний варіант, а не вгадуємо */
+const COARSE = { auto: 'sto', beauty: 'salon', clinic: 'clinic', food: 'food', shop: 'shop', fitness: 'fitness' };
+const CODES = { autoparts: 'parts', autoelectric: 'electric', barbershop: 'barber', dentist: 'dental', dentistry: 'dental', cafe: 'food', restaurant: 'food', gym: 'fitness' };
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function pickNiche(n, b) {
+  let raw = String(n || '').slice(0, 80); try { raw = decodeURIComponent(raw); } catch (e) { }
+  const k = raw.toLowerCase().trim(), by = s => { const r = RX.find(([, x]) => x.test(s)); return r ? r[0] : ''; };
+  if (has(T, k) && !has(COARSE, k)) return k;
+  if (has(CODES, k)) return CODES[k];
+  const fromName = by(String(b || '').slice(0, 200).toLowerCase());
+  if (has(COARSE, k)) return fromName || COARSE[k];
+  return by(k) || fromName || (k ? 'any' : 'sto');
+}
+
+/* Інтерфейс сайту в телефоні. Той самий код малює і миттєвий плаский кадр, і шари 3D. Екран 390×820. */
+const Q = new URLSearchParams(location.search), rawB = Q.get('b') || '', name = cleanName(rawB), niche = pickNiche(Q.get('n'), rawB), N = T[niche], label = name || N.def, order = !!N.order;
+const SW = 390, SH = 820, dark = N.ink === '#ffffff' || /^#fff/.test(N.ink), card = dark ? '#26262b' : '#ffffff', mut = dark ? 'rgba(255,255,255,.58)' : 'rgba(0,0,0,.52)';
+const st = { slot: 0, svc: 0, ok: false }, TIMES = ['10:00', '11:30', '14:00', '15:30', '17:00', '18:30'];
+const fnt = (x, w, s, k = -.03) => { x.font = `${w} ${s}px Inter,-apple-system,"Segoe UI",Roboto,sans-serif`; try { x.letterSpacing = (s * k).toFixed(1) + 'px'; } catch (e) { } };
+const box = (x, X, Y, w, h, r, f) => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : x.rect(X, Y, w, h); x.fillStyle = f; x.fill(); };
+function fit(x, s, w, size, min, weight, lines = 1, k = -.04) { for (let z = size; z >= min; z -= 1) { fnt(x, weight, z, k); const W = s.split(' '), L = []; let l = ''; for (const q of W) { const t = l ? l + ' ' + q : q; if (x.measureText(t).width > w && l) { L.push(l); l = q; } else l = t; } L.push(l); if (L.length <= lines && L.every(q => x.measureText(q).width <= w)) return [z, L]; } fnt(x, weight, min, k); let t = s; while (x.measureText(t + '…').width > w && t.length > 3) t = t.slice(0, -1); return [min, [t === s ? s : t + '…']]; }
+const ctr = (x, s, X, Y) => { x.textAlign = 'center'; x.fillText(s, X, Y); x.textAlign = 'left'; };
+const line = (x, s, X, Y, w, z, weight, col, min = 12) => { const [, L] = fit(x, s, w, z, min, weight); x.fillStyle = col; x.fillText(L[0], X, Y); };
+const TGP = 'M21.5 3.6 2.9 10.8c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5Z';
+const tg = (x, X, Y, s, c) => { x.save(); x.translate(X, Y); x.scale(s / 24, s / 24); x.fillStyle = c; x.fill(new Path2D(TGP)); x.restore(); };
+const DAYS = (() => { const d = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']; return [1, 2, 3, 4].map(i => { const t = new Date(Date.now() + i * 864e5); return [d[t.getDay()], String(t.getDate())]; }); })();
+const svc = () => N.sv[st.svc], verb = order ? 'Замовити' : 'Записатися', noteT = order ? 'Нове замовлення' : 'Новий запис';
+const draw = {
+  head(x, w, h) { x.fillStyle = N.acc; x.beginPath(); x.arc(23, h / 2, 19, 0, 7); x.fill(); fnt(x, 700, 20); x.fillStyle = N.on; ctr(x, [...label][0].toUpperCase(), 23, h / 2 + 7); line(x, label, 54, h / 2 + 6, w - 120, 19, 600, N.ink); box(x, w - 42, h / 2 - 6, 28, 3, 2, N.ink); box(x, w - 42, h / 2 + 4, 28, 3, 2, N.ink); },
+  name(x, w, h, o) { const [z, L] = fit(x, label, w - 4, 84, 30, 700, 2, -.05); x.fillStyle = (o && o.col) || N.ink; L.forEach((l, i) => x.fillText(l, 2, h - 14 - (L.length - 1 - i) * z * .96)); },
+  photo(x, w, h, o) { const im = o && o.im; x.save(); x.beginPath(); x.roundRect ? x.roundRect(0, 0, w, h, 30) : x.rect(0, 0, w, h); x.clip(); const g0 = x.createLinearGradient(0, 0, w, h); g0.addColorStop(0, N.acc); g0.addColorStop(1, N.bg); x.fillStyle = g0; x.fillRect(0, 0, w, h); if (im) { const k = Math.max(w / im.width, h / im.height); x.drawImage(im, (w - im.width * k) / 2, (h - im.height * k) / 2, im.width * k, im.height * k); } else { x.globalAlpha = .16; x.fillStyle = N.on; for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(w * .82, h * .2, 40 + i * 46, 0, 7); x.lineWidth = 16; x.strokeStyle = N.on; x.stroke(); } x.globalAlpha = 1; } const g = x.createLinearGradient(0, h * .4, 0, h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.72)'); x.fillStyle = g; x.fillRect(0, 0, w, h); line(x, N.t, 22, h - 24, w - 44, 33, 700, '#fff', 20); x.restore(); },
+  chip(x, w, h, o) { box(x, 0, 0, w, h, 22, card); const [, L] = fit(x, N.ch[o.i], w - 16, 18, 11, 600); x.fillStyle = N.ink; ctr(x, L[0], w / 2, h / 2 + 6); },
+  slot(x, w, h, o) { const on = st.slot === o.i; box(x, 0, 0, w, h, 20, on ? N.acc : card); fnt(x, 700, 23); x.fillStyle = on ? N.on : N.ink; ctr(x, TIMES[o.i], w / 2, h / 2 + 8); },
+  cta(x, w, h) { box(x, 0, 0, w, h, 28, N.acc); fnt(x, 700, 23); x.fillStyle = N.on; ctr(x, `${verb} на ${TIMES[st.slot]}`, w / 2, h / 2 + 8); },
+  row(x, w, h, o) { const on = st.svc === o.i; box(x, 0, 0, w, h, 28, on ? N.acc : card); line(x, N.sv[o.i], 26, h / 2 + 8, w - 104, 25, 600, on ? N.on : N.ink, 15); x.beginPath(); x.arc(w - 44, h / 2, 23, 0, 7); x.fillStyle = on ? N.on : N.acc; x.fill(); x.strokeStyle = on ? N.acc : N.on; x.lineWidth = 3.4; x.lineCap = x.lineJoin = 'round'; x.beginPath(); if (on) { x.moveTo(w - 53, h / 2); x.lineTo(w - 46, h / 2 + 7); x.lineTo(w - 35, h / 2 - 7); } else { x.moveTo(w - 48, h / 2 - 8); x.lineTo(w - 40, h / 2); x.lineTo(w - 48, h / 2 + 8); } x.stroke(); },
+  title(x, w, h, o) { line(x, o.s, 2, h - 12, w - 4, 46, 700, N.ink, 24); },
+  day(x, w, h, o) { const on = o.i === 0; box(x, 0, 0, w, h, 22, on ? N.acc : card); fnt(x, 500, 17); x.fillStyle = on ? N.on : mut; ctr(x, DAYS[o.i][0], w / 2, 32); fnt(x, 700, 29); x.fillStyle = on ? N.on : N.ink; ctr(x, DAYS[o.i][1], w / 2, 68); },
+  order(x, w, h) { box(x, 0, 0, w, h, 34, '#ffffff'); box(x, 22, 22, 56, 56, 17, '#2aa1dd'); tg(x, 32, 31, 36, '#fff'); fnt(x, 700, 25); x.fillStyle = '#0b0b0b'; x.fillText(st.ok ? 'Підтверджено' : noteT, 94, 46); line(x, label + ', ваш Telegram', 94, 72, w - 116, 18, 500, '#6b6b70'); line(x, svc(), 24, 126, w - 48, 25, 600, '#0b0b0b', 15); fnt(x, 500, 22); x.fillStyle = '#3d3d42'; x.fillText(`Завтра о ${TIMES[st.slot]}`, 24, 160); },
+  yes(x, w, h) { box(x, 0, 0, w, h, 24, st.ok ? '#1f9d55' : '#2aa1dd'); fnt(x, 700, 22); x.fillStyle = '#fff'; ctr(x, st.ok ? 'Готово' : 'Підтвердити', w / 2, h / 2 + 8); },
+  map(x, w, h) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(0, 0, w, h, 32) : x.rect(0, 0, w, h); x.clip(); x.fillStyle = dark ? '#1d2329' : '#eae6dc'; x.fillRect(0, 0, w, h); x.fillStyle = dark ? '#22352b' : '#cfe3bd'; x.beginPath(); x.ellipse(w * .84, h * .2, 110, 74, .4, 0, 7); x.fill(); x.fillStyle = dark ? '#1b3242' : '#b5d6ea'; x.beginPath(); x.moveTo(0, h * .86); x.bezierCurveTo(w * .3, h * .72, w * .55, h * 1.02, w, h * .8); x.lineTo(w, h); x.lineTo(0, h); x.fill(); x.strokeStyle = dark ? '#343d47' : '#ffffff'; x.lineCap = 'round'; for (const [a, b, c, d, t] of [[-20, 70, 380, 130, 20], [-20, 210, 380, 160, 14], [60, -20, 130, 360, 20], [230, -20, 190, 360, 13], [300, -20, 330, 360, 10], [-20, 290, 380, 262, 10]]) { x.lineWidth = t; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); } x.restore(); const [, L] = fit(x, label, w - 150, 22, 13, 700), tw = x.measureText(L[0]).width + 44, X = w / 2; box(x, X - tw / 2, h * .28, tw, 52, 26, N.acc); x.beginPath(); x.moveTo(X - 13, h * .28 + 50); x.lineTo(X + 13, h * .28 + 50); x.lineTo(X, h * .28 + 72); x.fillStyle = N.acc; x.fill(); x.fillStyle = N.on; ctr(x, L[0], X, h * .28 + 34); },
+  call(x, w, h) { box(x, 0, 0, w, h, 28, N.acc); fnt(x, 700, 24); x.fillStyle = N.on; ctr(x, 'Подзвонити', w / 2, h / 2 + 8); },
+  route(x, w, h, o) { box(x, 0, 0, w, h, 24, card); fnt(x, 600, 20); x.fillStyle = N.ink; ctr(x, o.s, w / 2, h / 2 + 7); },
+};
+const L3 = (id, sc, X, Y, w, h, z, o) => ({ id, sc, r: [X, Y, w, h], z, o: o || {} });
+/* sc: екран сайту; -1 — шапка, спільна для всіх */
+const LAYERS = [
+  L3('head', -1, 20, 30, 350, 48, .14),
+  { ...L3('name', 0, 20, 84, 350, 176, .62), stack: 11 }, L3('photo', 0, 20, 276, 350, 236, .22),
+  ...[0, 1, 2].map(i => L3('chip', 0, 20 + i * 119, 528, 112, 52, .42, { i })), ...[0, 1, 2].map(i => ({ ...L3('slot', 0, 20 + i * 119, 596, 112, 62, .32, { i }), tap: 'slot' })), { ...L3('cta', 0, 20, 674, 350, 72, .55), tap: 'cta' },
+  L3('title', 1, 20, 92, 350, 76, .5, { s: order ? 'Каталог' : 'Послуги' }), ...[0, 1, 2, 3].map(i => ({ ...L3('row', 1, 20, 184 + i * 116, 350, 102, .22 + i * .09, { i }), tap: 'svc' })), { ...L3('cta', 1, 20, 674, 350, 72, .6), tap: 'cta' },
+  L3('title', 2, 20, 92, 350, 76, .4, { s: order ? 'На коли?' : 'Коли зручно?' }), ...[0, 1, 2, 3].map(i => L3('day', 2, 20 + i * 89, 184, 82, 88, .24, { i })), ...[0, 1, 2].map(i => ({ ...L3('slot', 2, 20 + i * 119, 290, 112, 62, .2, { i }), tap: 'slot' })), ...[3, 4, 5].map(i => ({ ...L3('slot', 2, 20 + (i - 3) * 119, 362, 112, 62, .2, { i }), tap: 'slot' })), { ...L3('order', 2, 10, 452, 370, 190, .95), late: 1 }, { ...L3('yes', 2, 20, 652, 350, 76, 1.05), tap: 'yes', late: 1 },
+  L3('title', 3, 20, 92, 350, 76, .4, { s: 'Контакти' }), L3('map', 3, 20, 184, 350, 350, .3), { ...L3('call', 3, 20, 552, 350, 84, .62), tap: 'call' }, L3('route', 3, 20, 652, 170, 76, .42, { s: 'Маршрут' }), L3('route', 3, 200, 652, 170, 76, .42, { s: 'Telegram' }),
+];
+const canvas2 = (w, h, d) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * d); c.height = Math.ceil(h * d); const x = c.getContext('2d'); x.scale(d, d); return [c, x]; };
+/* плаский екран: перший кадр без 3D, заготовка-тло в 3D і запасний варіант */
+function paintFlat(x, sc, im, ghost) { x.fillStyle = N.ui; x.fillRect(0, 0, SW, SH); for (const l of LAYERS) if (l.sc === sc || l.sc === -1) { const [X, Y, w, h] = l.r; if (ghost) { x.globalAlpha = dark ? .06 : .05; if (l.id !== 'head' && l.id !== 'name' && l.id !== 'title') box(x, X, Y, w, h, 26, N.ink); x.globalAlpha = 1; } else { x.save(); x.translate(X, Y); draw[l.id](x, w, h, { ...l.o, im }); x.restore(); } } }
+/* текст і колір: ще до першого малювання сторінки */
+const root = document.documentElement; root.style.setProperty('--bg', N.bg); root.style.setProperty('--fg', N.fg); document.title = name ? name + ', приклад сайту | Zentra' : 'Zentra';
+{ const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = N.bg; }
+const photoURL = N.ph ? `img/h-${N.ph}.webp` : '';
+let photoIm = null; const photo = photoURL ? new Promise(y => { const i = new Image(); i.onload = () => { photoIm = i; y(i); }; i.onerror = () => y(null); i.src = photoURL; }) : Promise.resolve(null);
+const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load('700 40px Inter', 'Їжак'), document.fonts.load('600 20px Inter', 'Їжак 10:00'), document.fonts.load('500 20px Inter', 'Їжак')]), new Promise(r => setTimeout(r, 1500))]).catch(() => { }) : Promise.resolve();
+/* розміщення телефона: одна формула для плаского кадру і 3D */
+const PHW = 3, PHK = 2.84 / SW, PHH = SH * PHK + .16, CAM = 14, TAN = Math.tan(14 * Math.PI / 180);
+function place(W, H) { const vh = 2 * TAN * CAM, vw = vh * W / H, port = W / H < 1, s = port ? Math.min(vw * .69 / PHW, vh * .70 / PHH) : vh * .84 / PHH; return { vh, vw, port, s, x: port ? 0 : vw * .235, y: port ? -vh * .135 : 0 }; }
+function boot() {
+  const $ = s => document.querySelector(s), h1 = $('#h1'); $('#sub').textContent = name ? 'Таким може бути сайт для' : 'Таким може бути сайт'; h1.textContent = name || N.who; document.querySelectorAll('[data-name]').forEach(e => e.textContent = label); document.querySelectorAll('[data-svc]').forEach(e => e.textContent = order ? 'Каталог' : 'Послуги'); document.querySelectorAll('[data-bk]').forEach(e => e.textContent = order ? 'Замовлення' : 'Запис');
+  $('#dock').href = `https://t.me/ZentraUa_bot?start=${niche}_live`;
+  const fitH1 = () => { const longest = Math.max(...h1.textContent.split(/\s+/).map(w => w.length)); h1.style.fontSize = ''; const L = innerWidth / innerHeight >= 1; h1.style.setProperty('--fs', Math.min(21, Math.max(9, 150 / Math.max(longest, 5))) + 'vw'); h1.style.setProperty('--fsd', Math.min(10.5, Math.max(4.6, 78 / Math.max(longest, 6))) + 'vw'); let z = parseFloat(getComputedStyle(h1).fontSize); const ex = $('.s0 .ex'), over = () => L ? h1.offsetHeight > innerHeight * .5 || h1.scrollWidth > innerWidth * .5 : ex.getBoundingClientRect().bottom + scrollY > innerHeight * .31; while (z > 26 && over()) h1.style.fontSize = (z -= 2) + 'px'; };
+  const ph = $('#ph'), draw1 = () => { const p = place(innerWidth, innerHeight), w = p.s * PHW / p.vw * innerWidth, k = w / PHW * PHK; ph.style.cssText = `width:${SW * k}px;height:${SH * k}px;left:${innerWidth * (.5 + p.x / p.vw) - SW * k / 2}px;top:${innerHeight * (.5 - p.y / p.vh) - SH * k / 2}px;border-radius:${.36 / PHK * k}px;box-shadow:0 0 0 ${.08 / PHK * k}px #0b0b0c,0 ${30 * k}px ${90 * k}px rgba(0,0,0,.4)`; const d = Math.min(2.2, devicePixelRatio || 1) * Math.max(.6, k); ph.width = SW * d; ph.height = SH * d; const x = ph.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); paintFlat(x, 0, photoIm); };
+  fitH1(); draw1(); fonts.then(() => { fitH1(); draw1(); }); photo.then(draw1); addEventListener('resize', () => { fitH1(); if (!root.classList.contains('live')) draw1(); });
+  fetch('https://goldauto.online/api/shop/bot-stats').then(r => r.json()).then(d => { if (d.users > 0) $('#stat').textContent = `${Math.round(d.users)} клієнтів у боті, наживо`; }).catch(() => { });
+}
+
+window.Z={name,niche,N,label,SW,SH,dark,st,draw,LAYERS,canvas2,paintFlat,photo,fonts,place,PHW,PHK,PHH,CAM,order,get photoIm(){return photoIm}};window.__boot=boot;})()</script></head><body>
+<canvas id="ph" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
 <header><b>zentra</b><span>сайти й боти</span></header>
-<main><section class="s0"><div class="tx"><p class="sub" id="sub"></p><h1 id="h1"></h1><div><span class="ex">приклад</span></div><img class="fb" id="fb0" alt=""></div></section><div id="works"></div>
+<main>
+<section class="sc s0"><div class="tx"><p class="sub" id="sub"></p><h1 id="h1"></h1><div><span class="ex">приклад</span></div></div></section>
+<section class="sc"><div class="tx"><p class="sub" data-name></p><h2 data-svc></h2><p class="more">Клієнт бачить, що ви робите, і&nbsp;обирає сам</p></div></section>
+<section class="sc"><div class="tx"><p class="sub" data-name></p><h2 data-bk></h2><p class="more">Заявка одразу приходить вам у&nbsp;Telegram</p></div></section>
+<section class="sc"><div class="tx"><p class="sub" data-name></p><h2>Контакти</h2><p class="more">Карта, маршрут і&nbsp;дзвінок одним дотиком</p></div></section>
+<section class="works"><h2>Хто вже користується</h2><p>Сайти й&nbsp;боти, які я зробив для клієнтів.</p><div class="cards"><a class="card" href="https://goldauto.online/" target="_blank" rel="noopener"><img src="img/c-gold.webp" width="640" height="760" alt="Сайт Gold Auto" loading="lazy"><div><h3>Gold Auto</h3><p>СТО, Кременчук</p><p id="stat">229 клієнтів у боті</p></div></a><a class="card" href="https://voltmaster.rv.ua/" target="_blank" rel="noopener"><img src="img/c-volt.webp" width="640" height="760" alt="Сайт Volt Master" loading="lazy"><div><h3>Volt Master</h3><p>Фари й ліхтарі</p><p>Сайт і бот для майстерні</p></div></a></div></section>
 <section class="end"><h2>Зробити вам&nbsp;такий?</h2><p>Перший варіант безкоштовно. Далі вирішите самі.</p><small>© 2026 Zentra</small></section></main>
 <a class="dock" id="dock" href="https://t.me/ZentraUa_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5Z"/></svg>Написати в Telegram</a>
-<script type="module" src="app.js"></script>
+<script>__boot()</script><script type="module" src="app.js?v=a820609f"></script>
 </body></html>

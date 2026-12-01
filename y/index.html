@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Zentra</title><meta name="theme-color" content="#050606"><link rel="icon" href="../zentra/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../zentra/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../zentra/fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301,U+0404,U+0406-0407,U+0410-044F,U+0454,U+0456-0457,U+0490-0491,U+2116}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../zentra/fonts/inter-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B7,U+00BB,U+00D7,U+02BC,U+2011,U+2013-2014,U+2019,U+201C-201E,U+2026,U+2212}
+*{box-sizing:border-box}html{background:#050606;-webkit-text-size-adjust:100%}body{margin:0;color:#fff;font:500 17px/1.3 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow-x:clip}h1,p{margin:0;font-weight:700}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #fff;outline-offset:4px}
+main{height:760vh;height:760svh}#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;pointer-events:none}header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 0;font-size:15px;pointer-events:none}header b{font-size:21px;font-weight:700;letter-spacing:-.05em}header span{opacity:.85;text-shadow:0 0 10px #000,0 0 4px #000}
+.cap{position:fixed;left:20px;right:20px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:3;font-size:clamp(28px,7.6vw,52px);line-height:1.04;letter-spacing:-.05em;font-weight:700;opacity:0;pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.6)}.cap small{display:block;font-size:14px;font-weight:500;opacity:.7;letter-spacing:0;padding-bottom:8px}
+.dock{position:fixed;z-index:4;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:60px;border-radius:30px;background:#fff;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.pt{position:fixed;left:0;top:0;z-index:2;font-size:15px;font-weight:600;letter-spacing:-.01em;opacity:0;white-space:nowrap;pointer-events:none;padding:7px 12px;border-radius:18px;background:rgba(10,12,12,.62);border:1px solid rgba(255,255,255,.28);transition:opacity .45s}.pt i{position:absolute;width:1px;background:rgba(255,255,255,.65);left:50%}.pt i::after{content:'';position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;left:-4px;box-shadow:0 0 14px #ff9a4a}.pt.up i{bottom:100%}.pt.up i::after{top:-4px}.pt.dn i{top:100%}.pt.dn i::after{bottom:-4px}.pt.on{opacity:1}
+.tg{position:fixed;z-index:3;left:50%;top:50%;width:min(330px,84vw);border-radius:22px;background:rgba(245,247,248,.97);color:#0d1113;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;opacity:0;transform:translate(-50%,-40%) scale(.94);box-shadow:0 24px 70px rgba(0,0,0,.6);pointer-events:none}.tg svg{width:44px;height:44px;display:block}.tg b{display:block;font-size:16px}.tg span{display:block;font-size:15px;opacity:.72;line-height:1.3;letter-spacing:-.01em}
+h1{position:fixed;left:6vw;right:6vw;top:17vh;text-align:center;font-size:min(15vw,90px);line-height:1;letter-spacing:-.03em;color:#fff3e8;text-shadow:0 0 8px #ff8a3c,0 0 34px #ff5a1c;overflow-wrap:anywhere;z-index:1}.live h1{opacity:0}.no3d body::before{content:'';position:fixed;inset:0;background:#050606 url(f/00.webp) 50% 0/cover}
+.no3d #c0{opacity:1}.no3d main{height:100svh}
+@media(min-aspect-ratio:3/4){.dock{left:50%;right:auto;transform:translateX(-50%);padding:0 36px;bottom:26px}.cap{text-align:center;bottom:108px;font-size:clamp(26px,2.6vw,44px)}}
+</style><script>(()=>{
+/* Імʼя бренду з посилання: чисте, коротке, лише текст. Не вийшло — порожній рядок, і сторінка показує версію під нішу. */
+function cleanName(raw) {
+  if (typeof raw !== 'string') return '';
+  let s = raw.slice(0, 300).normalize('NFC');
+  try { if (/%[0-9a-f]{2}/i.test(s)) s = decodeURIComponent(s); } catch (e) { s = s.replace(/%[0-9a-f]{2}|%/gi, ' '); }
+  s = s.replace(/<[^>]*>?/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+  s = s.replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}]/gu, ' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{20E3}]/gu, ' ');
+  // посилання, пошта, ніки, телефони
+  s = s.replace(/(?:https?:\/\/|www\.)\S+/gi, ' ').replace(/\S+@\S+|(^|\s)@\S+/g, ' ').replace(/\S+\.(?:com|ua|net|org|info|biz|shop|site|online|me|io|ru|cc|top|xyz)\b\S*/gi, ' ').replace(/\+?\d[\d\s()\-]{6,}\d/g, ' ');
+  // «Назва | місто | послуги», «Назва — послуги», «Назва, місто»
+  const letters = t => (t.match(/\p{L}/gu) || []).length;
+  s = s.split(/[|•·\\;\n\r\t]|\s[-–—:/]\s|,\s/).map(t => t.trim()).find(t => letters(t) >= 2) || '';
+  // ФОП із прізвищем — це людина, а не бренд: не показуємо
+  if (/^\s*(?:фоп|фоп\.|флп|чп|сфг|fop)(?=\s|$)/iu.test(s)) { const q = s.match(/[«"“„](.+?)[»"”“]/u); s = q ? q[1] : ''; }
+  s = s.replace(/^(?:(?:тов|пп|тзов|ооо|ип|прат|пат|кп|llc|ltd)\.?\s+)+/iu, '');
+  const q = s.match(/^[«"“„']+(.+?)[»"”“']+$/u); if (q) s = q[1];
+  s = s.replace(/[<>{}[\]`^~$*_=+#%|\\]/g, ' ').replace(/([!?.,'"«»-])\1+/g, '$1').replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}«"]+|[^\p{L}\p{N}»"!?)]+$/gu, '');
+  if (letters(s) < 2 || /^(?:undefined|null|none|nan|test|name|назва|без назви|n\/a)$/iu.test(s)) return '';
+  // КАПС довший за 4 літери -> Звичайний; короткі абревіатури лишаємо
+  if (s === s.toUpperCase() && letters(s) > 4) s = s.toLowerCase().replace(/(^|[\s«"(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  if (s.length > 30) { const cut = s.slice(0, 31), k = cut.lastIndexOf(' '); s = (k > 8 ? cut.slice(0, k) : s.slice(0, 29) + '…').replace(/\s+(?:та|і|й|в|у|на|для|з|the|and|of)$/iu, ''); }
+  if (s.split('«').length !== s.split('»').length) s = s.replace(/[«»]/g, '').trim();
+  return s;
+}
+
+const Q=new URLSearchParams(location.search.replace(/&amp;/g,'&').replace(/%26(n|v)%3D/gi,'&$1=')),name=cleanName(Q.get('b')||'');document.title=name?name+' | Zentra':'Zentra';window.Z={label:name||'Ваше СТО'};window.__boot=()=>{document.querySelector('h1').textContent=Z.label}})()</script></head><body>
+<h1></h1><canvas id="gl" aria-hidden="true"></canvas><header><b>zentra</b><span>сайти й боти</span></header><main></main>
+<div class="pt dn" data-x="800" data-y="905" data-h="46">Двигун</div><div class="pt up" data-x="440" data-y="1262" data-h="58">Гальма</div><div class="pt up" data-x="900" data-y="1225" data-h="70">Ходова</div>
+<p class="cap" id="c0"><small>приклад</small>Таким може бути ваш сайт</p><p class="cap" id="c1">Клієнт обирає, що відремонтувати</p><p class="cap" id="c2">Заявка приходить вам у&nbsp;Telegram</p>
+<div class="tg"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="120" fill="#2aa1da"/><path fill="#c8daea" d="M81.2 128.8l14.2 39.4s1.8 3.7 3.7 3.7 30.3-29.5 30.3-29.5l31.5-60.9L81.7 118.6z"/><path fill="#fff" d="M81.5 130.2L52.2 120.6s-3.5-1.4-2.4-4.6c.2-.7.7-1.2 2.1-2.2 6.5-4.5 120.1-45.4 120.1-45.4s3.2-1.1 5.1-.4a2.8 2.8 0 0 1 1.9 2.1 9.4 9.4 0 0 1 .3 2.6c0 .8-.1 1.4-.2 2.5-.7 11.2-21.4 94.5-21.4 94.5s-1.2 4.9-5.7 5a8.1 8.1 0 0 1-5.9-2.3c-8.7-7.5-38.8-27.7-45.5-32.2a1.3 1.3 0 0 1-.5-.9c-.1-.5.4-1 .4-1s52.4-46.6 53.8-51.5c.1-.4-.3-.6-.8-.4-3.5 1.3-63.8 39.4-70.5 43.6a3.2 3.2 0 0 1-1.5.1z"/></svg><div><b>Нова заявка</b><span>Гальма, завтра о 10:00</span></div></div>
+<a class="dock" href="https://t.me/ZentraUa_bot?start=sto_y" target="_blank" rel="noopener">Написати в Telegram</a>
+<script>__boot()</script><script type="module" src="app.js?v=9a355dc4"></script></body></html>

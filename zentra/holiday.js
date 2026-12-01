@@ -33,7 +33,5 @@ function snow(box,n,glow){const c=document.createElement('canvas');c.className='
   x.clearRect(0,0,w,h);const isl=glow&&document.getElementById('isl'),gx=isl?parseFloat(isl.style.getPropertyValue('--ix'))/innerWidth*w:0,gy=isl?parseFloat(isl.style.getPropertyValue('--iy'))/box.clientHeight*h:0;
   for(const p of F){p.y+=p.v*dt;p.x+=Math.sin(ms*.0006+p.p)*.012*dt+.006*dt;if(p.y>1.06){p.y=-.06;p.x=Math.random()}if(p.x>1.05)p.x=-.05;const X=p.x*w,Y=p.y*h;let warm=0;if(glow){const d=Math.hypot(X-gx,(Y-gy)*.8);warm=Math.max(0,1-Math.abs(d-h*.3)/(h*.26))}const big=p.z>=.93,s=p.s*(w/1280)*(innerWidth<861?2.1:1.15);x.globalAlpha=p.a*(1-warm*.75);x.drawImage(big?B:C,X-s,Y-s,s*2,s*2);if(warm>.05){x.globalAlpha=p.a*warm*.9;x.drawImage(big?WB:W,X-s,Y-s,s*2,s*2)}}x.globalAlpha=1};
  c.wake=()=>{if(on&&!c.hold&&!raf){t0=0;raf=requestAnimationFrame(draw)}};new IntersectionObserver(e=>{on=e[0].isIntersecting;c.wake()}).observe(box);return c}
-const c1=snow(st,small?70:170,true);if(contact)snow(contact,small?40:90,false);
-/* на макрокадрах фільму сніг зупиняється зовсім: плавність фільму важливіша */
-addEventListener('scroll',()=>{const r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const o=p<.1?1-p*10:p>.88?Math.min(1,(p-.88)*12):0;c1.style.opacity=o;c1.hold=!o;c1.wake()},{passive:true});
+if(contact)snow(contact,small?40:90,false);
 })();

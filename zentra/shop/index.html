@@ -316,7 +316,7 @@ async function startSeq(my){
 function drawSeq(t){
   if(!have)return false;const f=t*239;{let i=Math.floor(f),j=Math.ceil(f);while(i>=0&&!BL[i])i--;while(j<240&&!BL[j])j++;if(i>=0)need(i,tok);if(j<240)need(j,tok)}let a=Math.floor(f),b=Math.ceil(f);while(a>=0&&!FR[a])a--;while(b<240&&!FR[b])b++;if(a<0)a=b;if(b>239)b=a;if(!FR[a])return false;
   const w=a===b?0:(f-a)/(b-a),key=a+'|'+b+'|'+w.toFixed(2);if(key===lastDrawn)return true;lastDrawn=key;
-  const x=seq.getContext('2d');x.globalAlpha=1;x.drawImage(FR[a],0,0,seq.width,seq.height);if(w>.02&&FR[b]){x.globalAlpha=w;x.drawImage(FR[b],0,0,seq.width,seq.height)}return true}
+  const x=seq.getContext('2d');x.drawImage(w>.5&&FR[b]?FR[b]:FR[a],0,0,seq.width,seq.height);return true}
 function startLoop(){loop.src=src(loop);loop.oncanplay=()=>{loop.classList.add('on');mark('луп')};loop.play().catch(()=>{})}
 async function startFilm(my){
   filmOK=false;reel.classList.remove('on');const sd=!quick(),key=ZK+(sd?'Sd':'')+(port.matches?'M':''),r=await fetch(reel.dataset[key]);DBG['якість']=sd?'легка':'HD';if(!r.ok)throw Error('film '+r.status);const bl=await r.blob();if(my!==tok)return;mark('відео скачано');

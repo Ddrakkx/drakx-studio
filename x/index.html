@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Zentra</title><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="../zentra/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../zentra/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../zentra/fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301,U+0404,U+0406-0407,U+0410-044F,U+0454,U+0456-0457,U+0490-0491,U+2116}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(../zentra/fonts/inter-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B7,U+00BB,U+00D7,U+02BC,U+2011,U+2013-2014,U+2019,U+201C-201E,U+2026,U+2212}
+:root{--pad:max(20px,env(safe-area-inset-left,0px))}*{box-sizing:border-box}html{background:radial-gradient(120% 80% at 50% 42%,var(--bg2,#fff),var(--bg,#fff)) fixed;overflow-x:clip;-webkit-text-size-adjust:100%}body{margin:0;color:var(--fg,#000);font:500 17px/1.3 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}h1,h2,p{margin:0;font-weight:700}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) var(--pad) 0;font-size:15px;pointer-events:none}header b{font-size:21px;font-weight:700;letter-spacing:-.05em}header span{opacity:.75}
+section{position:relative;height:130vh;height:130svh}section:last-child{height:100vh;height:100svh}.b{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) calc(104px + env(safe-area-inset-bottom,0px));z-index:2;pointer-events:none}.b p{font-size:clamp(28px,7.6vw,64px);line-height:1.02;letter-spacing:-.05em;max-width:11em}.b small{display:block;font-size:14px;font-weight:500;opacity:.72;letter-spacing:0;padding-bottom:8px}
+h1{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:0 5vw 8vh;font-size:min(21vw,120px);line-height:.92;letter-spacing:-.05em;opacity:.9;transition:opacity .9s .3s;pointer-events:none;overflow-wrap:anywhere}.live h1{opacity:0}
+.dock{position:fixed;z-index:4;left:var(--pad);right:var(--pad);bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:60px;border-radius:30px;background:#0b0b0b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+@media(min-aspect-ratio:1/1){.dock{left:50%;right:auto;transform:translateX(-50%);padding:0 36px;bottom:30px}.b{align-items:center;text-align:center;padding-bottom:116px}.b p{font-size:clamp(28px,2.8vw,48px);max-width:none}}
+</style><script>(()=>{
+/* Імʼя бренду з посилання: чисте, коротке, лише текст. Не вийшло — порожній рядок, і сторінка показує версію під нішу. */
+function cleanName(raw) {
+  if (typeof raw !== 'string') return '';
+  let s = raw.slice(0, 300).normalize('NFC');
+  try { if (/%[0-9a-f]{2}/i.test(s)) s = decodeURIComponent(s); } catch (e) { s = s.replace(/%[0-9a-f]{2}|%/gi, ' '); }
+  s = s.replace(/<[^>]*>?/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+  s = s.replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}]/gu, ' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{20E3}]/gu, ' ');
+  // посилання, пошта, ніки, телефони
+  s = s.replace(/(?:https?:\/\/|www\.)\S+/gi, ' ').replace(/\S+@\S+|(^|\s)@\S+/g, ' ').replace(/\S+\.(?:com|ua|net|org|info|biz|shop|site|online|me|io|ru|cc|top|xyz)\b\S*/gi, ' ').replace(/\+?\d[\d\s()\-]{6,}\d/g, ' ');
+  // «Назва | місто | послуги», «Назва — послуги», «Назва, місто»
+  const letters = t => (t.match(/\p{L}/gu) || []).length;
+  s = s.split(/[|•·\\;\n\r\t]|\s[-–—:/]\s|,\s/).map(t => t.trim()).find(t => letters(t) >= 2) || '';
+  // ФОП із прізвищем — це людина, а не бренд: не показуємо
+  if (/^\s*(?:фоп|фоп\.|флп|чп|сфг|fop)(?=\s|$)/iu.test(s)) { const q = s.match(/[«"“„](.+?)[»"”“]/u); s = q ? q[1] : ''; }
+  s = s.replace(/^(?:(?:тов|пп|тзов|ооо|ип|прат|пат|кп|llc|ltd)\.?\s+)+/iu, '');
+  const q = s.match(/^[«"“„']+(.+?)[»"”“']+$/u); if (q) s = q[1];
+  s = s.replace(/[<>{}[\]`^~$*_=+#%|\\]/g, ' ').replace(/([!?.,'"«»-])\1+/g, '$1').replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}«"]+|[^\p{L}\p{N}»"!?)]+$/gu, '');
+  if (letters(s) < 2 || /^(?:undefined|null|none|nan|test|name|назва|без назви|n\/a)$/iu.test(s)) return '';
+  // КАПС довший за 4 літери -> Звичайний; короткі абревіатури лишаємо
+  if (s === s.toUpperCase() && letters(s) > 4) s = s.toLowerCase().replace(/(^|[\s«"(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  if (s.length > 30) { const cut = s.slice(0, 31), k = cut.lastIndexOf(' '); s = (k > 8 ? cut.slice(0, k) : s.slice(0, 29) + '…').replace(/\s+(?:та|і|й|в|у|на|для|з|the|and|of)$/iu, ''); }
+  if (s.split('«').length !== s.split('»').length) s = s.replace(/[«»]/g, '').trim();
+  return s;
+}
+
+/* Точні ніші. Жодних вигаданих фактів про бізнес: ні цін, ні годин, ні адрес, лише звичайні для ніші послуги. */
+const PAL = (bg, fg, ui, ink, acc, on) => ({ bg, fg, ui, ink, acc, on });
+const D = '#101216', W = '#ffffff';
+const T = {
+  sto: { who: 'вашого СТО', def: 'Ваше СТО', ph: 'tire', t: 'Запис на ремонт', ch: ['Діагностика', 'Ходова', 'ТО'], sv: ['Діагностика', 'Ремонт ходової', 'Заміна мастила', 'Гальма'], ...PAL('#1f5eff', W, '#0f1216', W, '#ffd21f', '#14110a') },
+  tire: { who: 'вашого шиномонтажу', def: 'Шиномонтаж', ph: 'tire', t: 'Запис на шини', ch: ['Заміна', 'Баланс', 'Ремонт'], sv: ['Заміна шин', 'Балансування', 'Ремонт проколу', 'Зберігання шин'], ...PAL('#ff7a1a', '#1a0a00', '#121315', W, '#ff8a2b', '#1a0a00') },
+  wash: { who: 'вашої автомийки', def: 'Автомийка', ph: '', t: 'Запис на мийку', ch: ['Мийка', 'Салон', 'Кузов'], sv: ['Мийка кузова', 'Прибирання салону', 'Хімчистка', 'Полірування'], ...PAL('#14b3d6', '#00212a', '#07202a', W, '#37d3f2', '#00212a') },
+  electric: { who: 'вашого автосервісу', def: 'Автоелектрик', ph: 'battery', t: 'Запис на діагностику', ch: ['Діагностика', 'Проводка', 'Стартер'], sv: ['Компʼютерна діагностика', 'Ремонт проводки', 'Стартер і генератор', 'Акумулятор'], ...PAL('#ffd21f', '#14110a', D, W, '#ffd21f', '#14110a') },
+  parts: { who: 'вашого магазину запчастин', def: 'Автозапчастини', ph: 'parts', order: 1, t: 'Каталог запчастин', ch: ['Двигун', 'Гальма', 'Ходова'], sv: ['Двигун', 'Гальмівна система', 'Ходова', 'Мастила й рідини'], ...PAL('#e23a2e', W, '#131416', W, '#ff5546', W) },
+  barber: { who: 'вашого барбершопу', def: 'Барбершоп', ph: 'barber', t: 'Запис до барбера', ch: ['Стрижка', 'Борода', 'Гоління'], sv: ['Чоловіча стрижка', 'Борода', 'Стрижка й борода', 'Гоління бритвою'], ...PAL('#c8772e', '#180c02', '#14110f', '#fff4e6', '#f0b054', '#1c1002') },
+  nails: { who: 'вашої студії', def: 'Студія манікюру', ph: 'nails', t: 'Запис на манікюр', ch: ['Манікюр', 'Педикюр', 'Дизайн'], sv: ['Манікюр', 'Покриття гель-лаком', 'Педикюр', 'Дизайн'], ...PAL('#f2a7b8', '#33081a', '#fff6f7', '#33081a', '#b3194f', W) },
+  brows: { who: 'вашої студії', def: 'Студія брів', ph: '', t: 'Запис до майстра', ch: ['Брови', 'Вії', 'Корекція'], sv: ['Корекція брів', 'Ламінування', 'Фарбування', 'Нарощення вій'], ...PAL('#d9b48f', '#2a1606', '#fffaf4', '#2a1606', '#8a4b1c', W) },
+  salon: { who: 'вашого салону', def: 'Ваш салон', ph: '', t: 'Запис до майстра', ch: ['Послуги', 'Майстри', 'Запис'], sv: ['Стрижка', 'Фарбування', 'Укладка', 'Догляд'], ...PAL('#c9b2f0', '#1f0f38', '#fbf8ff', '#1f0f38', '#5b2fb0', W) },
+  cosmo: { who: 'вашого кабінету', def: 'Косметологія', ph: '', t: 'Запис на процедуру', ch: ['Догляд', 'Чистка', 'Пілінг'], sv: ['Консультація', 'Чистка обличчя', 'Пілінг', 'Доглядова процедура'], ...PAL('#e8c7b4', '#3a1a0c', '#fffaf7', '#3a1a0c', '#b0603a', W) },
+  massage: { who: 'вашого кабінету', def: 'Масаж', ph: 'yogas', t: 'Запис на масаж', ch: ['Спина', 'Все тіло', 'Шия'], sv: ['Масаж спини', 'Масаж усього тіла', 'Шийно-комірцева зона', 'Лімфодренаж'], ...PAL('#a9b98f', '#17220a', '#fbfcf7', '#17220a', '#4d6a24', W) },
+  dental: { who: 'вашої стоматології', def: 'Стоматологія', ph: 'dental', t: 'Запис до стоматолога', ch: ['Огляд', 'Гігієна', 'Лікування'], sv: ['Консультація', 'Професійна гігієна', 'Лікування карієсу', 'Імплантація'], ...PAL('#7fd4e8', '#04303c', '#f5fcff', '#07303c', '#0a7f9c', W) },
+  vet: { who: 'вашої ветклініки', def: 'Ветклініка', ph: 'vet', t: 'Запис до ветеринара', ch: ['Огляд', 'Щеплення', 'Аналізи'], sv: ['Огляд', 'Вакцинація', 'Аналізи', 'Хірургія'], ...PAL('#f0a35e', '#2a1202', '#fffaf4', '#2a1202', '#c0521a', W) },
+  clinic: { who: 'вашої клініки', def: 'Ваша клініка', ph: '', t: 'Запис до лікаря', ch: ['Лікарі', 'Послуги', 'Запис'], sv: ['Консультація лікаря', 'Аналізи', 'УЗД', 'Обстеження'], ...PAL('#12806a', '#f1fff9', '#f4fbf8', '#06261f', '#12806a', W) },
+  coffee: { who: 'вашої кавʼярні', def: 'Кавʼярня', ph: 'coffee', order: 1, t: 'Меню', ch: ['Кава', 'Випічка', 'Десерти'], sv: ['Капучино', 'Лате', 'Фільтр-кава', 'Круасан'], ...PAL('#e8672c', '#fff6ea', '#1f120c', '#fff1e2', '#ffb05c', '#26120a') },
+  bakery: { who: 'вашої кондитерської', def: 'Кондитерська', ph: 'bakery', order: 1, t: 'Торти й десерти', ch: ['Торти', 'Десерти', 'Набори'], sv: ['Торт на замовлення', 'Еклери', 'Макарони', 'Набір десертів'], ...PAL('#f4b8a0', '#3a1206', '#fff8f4', '#3a1206', '#c2452a', W) },
+  food: { who: 'вашого закладу', def: 'Ваш заклад', ph: 'resto', t: 'Меню', ch: ['Меню', 'Доставка', 'Контакти'], sv: ['Меню', 'Новинки', 'Доставка', 'Самовивіз'], ...PAL('#c8402b', '#fff3e8', '#1a0f0c', '#fff1e6', '#ff9a5c', '#2a0d04') },
+  flowers: { who: 'вашого магазину квітів', def: 'Магазин квітів', ph: 'flowers', order: 1, t: 'Букети', ch: ['Букети', 'Коробки', 'Доставка'], sv: ['Букет дня', 'Троянди', 'Квіти в коробці', 'Свій букет'], ...PAL('#b9d94c', '#16240a', '#fbfdf4', '#16240a', '#2f6b1f', W) },
+  shop: { who: 'вашого магазину', def: 'Ваш магазин', ph: '', order: 1, t: 'Каталог', ch: ['Новинки', 'Каталог', 'Акції'], sv: ['Новинки', 'Популярне', 'Акції', 'Доставка'], ...PAL('#ffd23f', '#1a1400', '#fffdf4', '#1a1400', '#1a1400', '#ffd23f') },
+  fitness: { who: 'вашого залу', def: 'Ваш зал', ph: 'fitness', t: 'Розклад', ch: ['Група', 'Зал', 'Тренер'], sv: ['Групові тренування', 'Тренажерний зал', 'Персональне тренування', 'Пробне заняття'], ...PAL('#ff4d17', '#150500', '#101113', W, '#ff4d17', '#150500') },
+  yoga: { who: 'вашої студії', def: 'Студія йоги', ph: 'yoga', t: 'Розклад занять', ch: ['Йога', 'Розтяжка', 'Медитація'], sv: ['Хатха-йога', 'Розтяжка', 'Йога для початківців', 'Пробне заняття'], ...PAL('#b9a07a', '#22160a', '#fdfaf4', '#22160a', '#6a4a1c', W) },
+  any: { who: 'вашого бізнесу', def: 'Ваш бізнес', ph: '', t: 'Запис онлайн', ch: ['Послуги', 'Запис', 'Контакти'], sv: ['Консультація', 'Послуги', 'Запис', 'Питання'], ...PAL('#5a3df0', W, '#0f0f14', W, '#8f7bff', '#0f0f14') },
+};
+/* слова, за якими впізнаємо нішу; порядок важливий: точніше раніше */
+const RX = [
+  ['tire', /шиномонтаж|шини|шинн|tyre|tire/], ['wash', /автомий|мийка|car ?wash|детейл|detail/], ['electric', /електрик|електр(?:о)?сервіс|автоелектр|electric/], ['parts', /запчаст|автодетал|auto ?parts|автотовар/], ['sto', /(?:^|[^\p{L}])сто(?:[^\p{L}]|$)|автосерв|автомайст|car ?service|авторемонт|auto ?service/u],
+  ['barber', /барбер|barber|чоловіч\S* стриж|цирульн/], ['nails', /манік|педик|нігт|nail|маникюр/], ['brows', /бров|вії|вій|brow|lash|ламінув/], ['cosmo', /косметолог|cosmet|естетичн\S* медиц|апаратн/], ['massage', /масаж|massage|spa(?:[^\p{L}]|$)|спа(?:[^\p{L}]|$)/u], ['salon', /салон крас|перукар|beauty|hair|б.юті/],
+  ['dental', /стомат|дент|dent|зуб|ортодонт/], ['vet', /ветерин|ветклін|вет\.? ?(?:центр|кабінет)|(?:^|[^\p{L}])vet(?:[^\p{L}]|$)|зооклін/u], ['clinic', /клінік|медичн|медцентр|лікар|clinic|medic|лаборатор/],
+  ['bakery', /кондитер|пекарн|торт|десерт|bakery|cake|випічк/], ['coffee', /кав.?ярн|кава|coffee|кофе/], ['food', /ресторан|кафе|піц|суші|бар(?:[^\p{L}]|$)|паб|їдальн|бургер|restaurant|cafe|food|шаурм|гриль/u],
+  ['flowers', /квіт|флор|букет|flower|цвет/], ['yoga', /йог|yoga|пілатес|pilates|розтяж|стретч/], ['fitness', /фітнес|fitness|спортзал|тренаж|crossfit|кросфіт|gym|(?:^|[^\p{L}])зал(?:[^\p{L}]|$)|бокс|танц/u], ['shop', /магазин|shop|store|бутік|одяг|взутт/],
+];
+/* загальні назви ніш із парсера: показуємо нейтральний варіант, а не вгадуємо */
+const COARSE = { auto: 'sto', beauty: 'salon', clinic: 'clinic', food: 'food', shop: 'shop', fitness: 'fitness' };
+const CODES = { autoparts: 'parts', autoelectric: 'electric', barbershop: 'barber', dentist: 'dental', dentistry: 'dental', cafe: 'food', restaurant: 'food', gym: 'fitness' };
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function pickNiche(n, b) {
+  let raw = String(n || '').slice(0, 80); try { raw = decodeURIComponent(raw); } catch (e) { }
+  const k = raw.toLowerCase().trim(), by = s => { const r = RX.find(([, x]) => x.test(s)); return r ? r[0] : ''; };
+  if (has(T, k) && !has(COARSE, k)) return k;
+  if (has(CODES, k)) return CODES[k];
+  const fromName = by(String(b || '').slice(0, 200).toLowerCase());
+  if (has(COARSE, k)) return fromName || COARSE[k];
+  return by(k) || fromName || (k ? 'any' : 'sto');
+}
+
+const Q=new URLSearchParams(location.search),raw=Q.get('b')||'',name=cleanName(raw),niche=pickNiche(Q.get('n'),raw),BG={dental:['#0b6f94','#fff'],salon:['#4a2391','#fff'],cosmo:['#a3492c','#fff'],bakery:['#fde6d2','#3a1206'],nails:['#ffd3dc','#33081a'],wash:['#0a5f86','#fff'],yoga:['#e6d5b4','#22160a'],massage:['#dfe6cf','#17220a'],brows:['#f0d9bf','#2a1606'],barber:['#7c2f12','#fff4e6'],sto:['#1546d8','#fff'],tire:['#f2690a','#1a0a00'],parts:['#b3190f','#fff'],vet:['#c4561a','#fff'],food:['#ffe3b8','#2a0d04'],clinic:['#0a5f4e','#fff'],any:['#2c14a8','#fff']}[niche],N=Object.assign({},T[niche],BG&&{bg:BG[0],fg:BG[1]}),label=name||N.def,r=document.documentElement;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lt=hx(N.bg).map(v=>Math.round(v+(255-v)*.30));r.style.setProperty('--bg',N.bg);r.style.setProperty('--bg2',`rgb(${lt})`);r.style.setProperty('--fg',N.fg);document.querySelector('meta[name=theme-color]').content=N.bg;document.title=name?name+' | Zentra':'Zentra';
+window.Z={name,niche,N,label};window.__boot=()=>{document.querySelector('h1').textContent=label;document.querySelector('.dock').href=`https://t.me/ZentraUa_bot?start=${niche}_x`;if(N.order)document.querySelector('#s2').textContent='Клієнт обирає, на коли'}})()</script></head><body>
+<h1></h1><canvas id="gl" aria-hidden="true"></canvas><header><b>zentra</b><span>сайти й боти</span></header>
+<main><section><div class="b"><p><small>приклад</small>Таким може бути ваш сайт</p></div></section><section><div class="b"><p id="s2">Клієнт обирає час</p></div></section><section><div class="b"><p>Заявка приходить вам у&nbsp;Telegram</p></div></section></main>
+<a class="dock" href="https://t.me/ZentraUa_bot" target="_blank" rel="noopener">Написати в Telegram</a>
+<script>__boot()</script><script type="module" src="app.js?v=70dabce5"></script></body></html>
